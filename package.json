@@ -1,0 +1,12 @@
+{
+  "name": "winter-edition-registration",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Winter Edition tournament registration for Gudauri, Georgia",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

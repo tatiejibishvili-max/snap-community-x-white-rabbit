@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SNAP × WHITE RABBIT — Winter Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=sec1" />
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <img class="scene-photo" src="/winter-bg.webp?v=jumpblack" alt="" />
+      <div class="scene-overlay"></div>
+    </div>
+
+    <main class="app">
+      <header class="topbar">
+        <div class="topbar-brands">
+          <img class="topbar-snap" src="/snap-community.png?v=official" alt="Snap Community" />
+          <span class="topbar-x" aria-hidden="true">×</span>
+          <img class="topbar-rabbit" src="/white-rabbit.png?v=official" alt="White Rabbit" />
+        </div>
+        <div class="topbar-tools">
+          <p class="topbar-date" data-i18n="date">30 JANUARY</p>
+          <div class="lang-switch" role="group" data-i18n-aria="language" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="ka">ქარ</button>
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="stage" id="stage">
+        <article class="panel intro is-active" data-screen="intro">
+          <p class="frame-tab frame-tab-top" data-i18n="edition">WINTER EDITION</p>
+          <p class="event-date" data-i18n="date">30 JANUARY</p>
+          <h1 data-i18n="introTitle">Become a Tournament Participant!</h1>
+          <p class="lede" data-i18n="introLede">
+            Gudauri is waiting for you! Complete the registration form and join us
+            for an unforgettable winter sports experience.
+          </p>
+          <p class="capacity-full" id="capacityFull" hidden>რეგისტრაციის ადგილები სრულად შევსებულია</p>
+          <button class="btn btn-primary" id="getStarted" type="button" data-i18n="getStarted">REGISTRATION</button>
+          <p class="frame-tab frame-tab-bottom">SNAP × WHITE RABBIT</p>
+        </article>
+
+        <article class="panel form-panel" data-screen="form" hidden>
+          <p class="frame-tab frame-tab-top" data-i18n="registration">Registration</p>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="stepLabel">1 / 5</span>
+              <span data-i18n="registration">Registration</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <form id="registrationForm" novalidate>
+            <div class="step is-active" data-step="1">
+              <p class="step-kicker"><span data-i18n="step">Step</span> 01</p>
+              <h2 data-i18n="nameTitle">Full Name</h2>
+              <label class="field">
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  data-i18n-aria="nameTitle"
+                  aria-label="Full Name"
+                  data-i18n-placeholder="fullNamePlaceholder"
+                  placeholder="Enter your full name"
+                />
+              </label>
+              <p class="error" id="fullNameError" role="alert"></p>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <p class="step-kicker"><span data-i18n="step">Step</span> 02</p>
+              <h2 data-i18n="contactTitle">Contact Information</h2>
+              <label class="field">
+                <span data-i18n="phone">Phone Number</span>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+995 555 12 34 56"
+                />
+              </label>
+              <p class="error" id="phoneError" role="alert"></p>
+              <label class="field">
+                <span data-i18n="email">Email Address</span>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="name@email.com"
+                />
+              </label>
+              <p class="error" id="emailError" role="alert"></p>
+            </div>
+
+            <div class="step" data-step="3" hidden>
+              <p class="step-kicker"><span data-i18n="step">Step</span> 03</p>
+              <h2 data-i18n="birthdayTitle">Date of Birth</h2>
+              <label class="field">
+                <button class="date-trigger" id="dateTrigger" type="button" data-i18n-aria="birthdayTitle" aria-label="Date of Birth">
+                  <span id="dateDisplay">DD/MM/YYYY</span>
+                  <span class="date-icon" aria-hidden="true">▾</span>
+                </button>
+                <input id="dateOfBirth" name="dateOfBirth" type="hidden" />
+              </label>
+              <div class="calendar" id="calendar" hidden>
+                <div class="calendar-head">
+                  <button type="button" id="prevMonth" data-i18n-aria="prevMonth" aria-label="Previous month">‹</button>
+                  <div class="calendar-selects">
+                    <select id="monthSelect" data-i18n-aria="month" aria-label="Month"></select>
+                    <select id="yearSelect" data-i18n-aria="year" aria-label="Year"></select>
+                  </div>
+                  <button type="button" id="nextMonth" data-i18n-aria="nextMonth" aria-label="Next month">›</button>
+                </div>
+                <div class="calendar-week" id="calendarWeek">
+                  <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+              </div>
+              <p class="error" id="dateError" role="alert"></p>
+              <p class="rejection" id="ageRejection" role="alert" hidden></p>
+            </div>
+
+            <div class="step" data-step="4" hidden>
+              <p class="step-kicker"><span data-i18n="step">Step</span> 04</p>
+              <h2 data-i18n="nationalityTitle">Citizenship</h2>
+              <label class="field">
+                <div class="country-select" id="countrySelect">
+                  <button class="country-trigger" id="countryTrigger" type="button" data-i18n-aria="nationalityTitle" aria-label="Citizenship">
+                    <span id="countryDisplay">Georgia</span>
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                  <div class="country-menu" id="countryMenu" hidden>
+                    <input
+                      id="countrySearch"
+                      type="search"
+                      data-i18n-placeholder="searchCountry"
+                      placeholder="Search country"
+                      autocomplete="off"
+                    />
+                    <ul id="countryList" role="listbox"></ul>
+                  </div>
+                </div>
+                <input id="citizenship" name="citizenship" type="hidden" value="Georgia" />
+              </label>
+              <p class="error" id="citizenshipError" role="alert"></p>
+              <p class="rejection" id="citizenshipRejection" role="alert" hidden></p>
+            </div>
+
+            <div class="step" data-step="5" hidden>
+              <p class="step-kicker"><span data-i18n="step">Step</span> 05</p>
+              <h2 data-i18n="genderTitle">Select your gender</h2>
+              <div class="gender-grid" role="group" data-i18n-aria="gender" aria-label="Gender">
+                <button class="gender-btn" type="button" data-gender="Female" data-i18n="female">Female</button>
+                <button class="gender-btn" type="button" data-gender="Male" data-i18n="male">Male</button>
+              </div>
+              <input id="gender" name="gender" type="hidden" />
+              <p class="error" id="genderError" role="alert"></p>
+              <p class="error submit-error" id="submitError" role="alert"></p>
+              <p class="rejection" id="submitRejection" role="alert" hidden></p>
+              <p class="saving-state" id="savingState" hidden></p>
+            </div>
+
+            <div class="nav-row">
+              <button class="btn btn-ghost" id="backBtn" type="button" data-i18n="back">BACK</button>
+              <button class="btn btn-primary" id="nextBtn" type="button" data-i18n="next">NEXT</button>
+            </div>
+          </form>
+          <p class="frame-tab frame-tab-bottom">SNAP × WHITE RABBIT</p>
+        </article>
+
+        <article class="panel success" data-screen="success" hidden>
+          <p class="frame-tab frame-tab-top" data-i18n="edition">WINTER EDITION</p>
+          <div class="success-mark" aria-hidden="true">
+            <svg viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="32"></circle>
+              <path d="M22 37.5 31.2 47 50 26"></path>
+            </svg>
+          </div>
+          <p class="event-date" data-i18n="date">30 JANUARY</p>
+          <h1 data-i18n="successTitle">SEE YOU IN GUDAURI!</h1>
+          <p class="lede" data-i18n="successLede">
+            Thank you for registering! Your information has been successfully submitted.
+            We will contact you soon with further tournament details.
+          </p>
+          <p class="frame-tab frame-tab-bottom">SNAP × WHITE RABBIT</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="countries.js"></script>
+    <script src="eligibility.js?v=elig1"></script>
+    <script src="i18n.js?v=sec1"></script>
+    <script src="app.js?v=sec1"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SNAP × WHITE RABBIT — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css?v=admin1" />
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <img class="scene-photo" src="/winter-bg.webp?v=jumpblack" alt="" />
+      <div class="scene-overlay"></div>
+    </div>
+
+    <main class="admin-app">
+      <header class="admin-topbar">
+        <div class="admin-brands">
+          <img src="/snap-community.png?v=official" alt="Snap Community" />
+          <span aria-hidden="true">×</span>
+          <img class="rabbit" src="/white-rabbit.png?v=official" alt="White Rabbit" />
+        </div>
+        <p class="admin-kicker">ORGANIZER ACCESS</p>
+      </header>
+
+      <section class="admin-card login-card" id="loginView">
+        <p class="frame-tab">ADMIN</p>
+        <h1>რეგისტრაციების ნახვა</h1>
+        <p class="lede">შეიყვანეთ ორგანიზატორის პაროლი მონაწილეების სიის გასახსნელად.</p>
+        <form id="loginForm">
+          <label class="field">
+            <span>პაროლი</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" />
+          </label>
+          <p class="error" id="loginError" role="alert"></p>
+          <button class="btn btn-primary" type="submit">შესვლა</button>
+        </form>
+      </section>
+
+      <section class="admin-card dashboard" id="dashboardView" hidden>
+        <div class="dashboard-head">
+          <div>
+            <p class="frame-tab">REGISTRATIONS</p>
+            <h1>ტურნირის მონაწილეები</h1>
+            <p class="total" id="totalCount">0 რეგისტრაცია</p>
+            <p class="total" id="capacityMeta">0 / 64 · OPEN</p>
+          </div>
+          <div class="dashboard-actions">
+            <button class="btn btn-ghost" id="exportCsv" type="button">CSV</button>
+            <button class="btn btn-ghost" id="exportExcel" type="button">Excel</button>
+            <button class="btn btn-primary" id="logoutBtn" type="button">გასვლა</button>
+          </div>
+        </div>
+
+        <form class="filters" id="filterForm">
+          <label class="field">
+            <span>ძებნა სახელით, ტელეფონით ან ელფოსტით</span>
+            <input id="searchInput" type="search" placeholder="სახელი, ტელეფონი ან ელფოსტა" />
+          </label>
+          <label class="field">
+            <span>მოქალაქეობა</span>
+            <select id="citizenshipFilter">
+              <option value="">ყველა</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>რეგისტრაცია დან</span>
+            <input id="fromDate" type="date" />
+          </label>
+          <label class="field">
+            <span>რეგისტრაცია მდე</span>
+            <input id="toDate" type="date" />
+          </label>
+        </form>
+
+        <p class="error" id="adminError" role="alert"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>სახელი და გვარი</th>
+                <th>ტელეფონი</th>
+                <th>ელფოსტა</th>
+                <th>დაბადების თარიღი</th>
+                <th>მოქალაქეობა</th>
+                <th>სქესი</th>
+                <th>რეგისტრაციის თარიღი</th>
+                <th>სტატუსი</th>
+              </tr>
+            </thead>
+            <tbody id="registrationsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="countries.js"></script>
+    <script src="admin.js?v=admin1"></script>
+  </body>
+</html>
