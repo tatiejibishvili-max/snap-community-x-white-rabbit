@@ -5,8 +5,6 @@ const loginError = document.getElementById("loginError");
 const passwordInput = document.getElementById("password");
 const searchInput = document.getElementById("searchInput");
 const citizenshipFilter = document.getElementById("citizenshipFilter");
-const fromDate = document.getElementById("fromDate");
-const toDate = document.getElementById("toDate");
 const registrationsBody = document.getElementById("registrationsBody");
 const totalCount = document.getElementById("totalCount");
 const capacityMeta = document.getElementById("capacityMeta");
@@ -23,8 +21,6 @@ function queryString() {
   const params = new URLSearchParams();
   if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
   if (citizenshipFilter.value) params.set("citizenship", citizenshipFilter.value);
-  if (fromDate.value) params.set("from", fromDate.value);
-  if (toDate.value) params.set("to", toDate.value);
   const query = params.toString();
   return query ? `?${query}` : "";
 }
@@ -145,8 +141,6 @@ document.getElementById("exportExcel").addEventListener("click", () => {
 ["input", "change"].forEach((eventName) => {
   searchInput.addEventListener(eventName, loadRegistrations);
   citizenshipFilter.addEventListener(eventName, loadRegistrations);
-  fromDate.addEventListener(eventName, loadRegistrations);
-  toDate.addEventListener(eventName, loadRegistrations);
 });
 
 fillCitizenshipFilter();

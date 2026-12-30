@@ -1,8 +1,8 @@
 const TOTAL_STEPS = 5;
-const LANG_KEY = "snap-wr-lang";
+const LANG_KEY = "snap-wr-lang-v2";
 
 const state = {
-  lang: "en",
+  lang: "ka",
   screen: "intro",
   step: 1,
   submitting: false,
@@ -40,7 +40,7 @@ function countryLabel(country) {
 function detectLang() {
   const saved = localStorage.getItem(LANG_KEY);
   if (saved === "ka" || saved === "en") return saved;
-  return navigator.language && navigator.language.toLowerCase().startsWith("ka") ? "ka" : "en";
+  return "ka";
 }
 
 const screens = {

@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>SNAP × WHITE RABBIT — Winter Edition</title>
+    <title>WHITE RABBIT × SNAP COMMUNITY — SKI CROSS 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=sec1" />
+    <link rel="stylesheet" href="styles.css?v=skicross3" />
   </head>
   <body>
     <div class="scene" aria-hidden="true">
@@ -28,24 +28,21 @@
         <div class="topbar-tools">
           <p class="topbar-date" data-i18n="date">30 JANUARY</p>
           <div class="lang-switch" role="group" data-i18n-aria="language" aria-label="Language">
-            <button type="button" class="lang-btn" data-lang="ka">ქარ</button>
-            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn is-active" data-lang="ka">ქარ</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
           </div>
         </div>
       </header>
 
       <section class="stage" id="stage">
         <article class="panel intro is-active" data-screen="intro">
-          <p class="frame-tab frame-tab-top" data-i18n="edition">WINTER EDITION</p>
-          <p class="event-date" data-i18n="date">30 JANUARY</p>
-          <h1 data-i18n="introTitle">Become a Tournament Participant!</h1>
-          <p class="lede" data-i18n="introLede">
-            Gudauri is waiting for you! Complete the registration form and join us
-            for an unforgettable winter sports experience.
-          </p>
+          <p class="intro-brands"><span>WHITE RABBIT</span> <span class="intro-x">×</span> <span>SNAP COMMUNITY</span></p>
+          <h1 class="intro-title">SKI CROSS 2027</h1>
+          <p class="intro-meta" data-i18n="introMeta">გუდაური | 30 იანვარი, 2027</p>
+          <p class="intro-cta" data-i18n="introCta">გახდი Ski Cross-ის შეჯიბრის მონაწილე!</p>
+          <p class="intro-highlights"><span data-i18n="introParticipants">64 მონაწილე</span> / <span data-i18n="introPrizes">პრიზები</span> / <span data-i18n="introAwards">დაჯილდოება</span> / <span>AFTER PARTY</span></p>
           <p class="capacity-full" id="capacityFull" hidden>რეგისტრაციის ადგილები სრულად შევსებულია</p>
-          <button class="btn btn-primary" id="getStarted" type="button" data-i18n="getStarted">REGISTRATION</button>
-          <p class="frame-tab frame-tab-bottom">SNAP × WHITE RABBIT</p>
+          <button class="btn btn-primary" id="getStarted" type="button" data-i18n="getStarted">რეგისტრაცია</button>
         </article>
 
         <article class="panel form-panel" data-screen="form" hidden>
@@ -183,27 +180,24 @@
         </article>
 
         <article class="panel success" data-screen="success" hidden>
-          <p class="frame-tab frame-tab-top" data-i18n="edition">WINTER EDITION</p>
+          <p class="success-brands"><span>WHITE RABBIT</span> <span class="success-x">×</span> <span>SNAP COMMUNITY</span></p>
           <div class="success-mark" aria-hidden="true">
             <svg viewBox="0 0 72 72">
               <circle cx="36" cy="36" r="32"></circle>
               <path d="M22 37.5 31.2 47 50 26"></path>
             </svg>
           </div>
-          <p class="event-date" data-i18n="date">30 JANUARY</p>
-          <h1 data-i18n="successTitle">SEE YOU IN GUDAURI!</h1>
-          <p class="lede" data-i18n="successLede">
-            Thank you for registering! Your information has been successfully submitted.
-            We will contact you soon with further tournament details.
-          </p>
-          <p class="frame-tab frame-tab-bottom">SNAP × WHITE RABBIT</p>
+          <h1 class="success-title" data-i18n="successTitle">30 იანვარი, გუდაურში შევხვდებით!</h1>
+          <p class="success-confirm" data-i18n="successConfirm">შენი რეგისტრაცია წარმატებით დასრულდა!</p>
+          <p class="success-details" data-i18n="successDetails">ღონისძიების დეტალებთან დაკავშირებით მალე დაგიკავშირდებით.</p>
+          <p class="success-signoff">SEE YOU ON THE SLOPES!</p>
         </article>
       </section>
     </main>
 
     <script src="countries.js"></script>
     <script src="eligibility.js?v=elig1"></script>
-    <script src="i18n.js?v=sec1"></script>
-    <script src="app.js?v=sec1"></script>
+    <script src="i18n.js?v=skicross2"></script>
+    <script src="app.js?v=skicross1"></script>
   </body>
 </html>

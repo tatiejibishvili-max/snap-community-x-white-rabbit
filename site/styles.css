@@ -479,7 +479,7 @@ h2 {
   width: min(94vw, 1680px);
   margin: 14px 0 16px;
   text-align: center;
-  background: rgba(22, 51, 111, 0.12);
+  background: rgba(22, 51, 111, 0.62);
   border: 8px solid var(--lime);
   border-radius: 32px;
   box-shadow: none;
@@ -1598,5 +1598,232 @@ h2 {
 
   .calendar-grid button {
     min-height: 16px;
+  }
+}
+
+/* Intro: SKI CROSS 2027 */
+.intro-brands {
+  margin-bottom: clamp(12px, 1.8vw, 20px);
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+.intro-brands span,
+.intro-highlights span {
+  white-space: nowrap;
+}
+
+.intro-x {
+  color: var(--coral);
+}
+
+.panel.intro .intro-title {
+  margin-bottom: clamp(12px, 1.8vw, 22px);
+  color: var(--coral);
+  font-family: var(--display);
+  font-size: clamp(44px, 8.4vw, 120px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.intro-meta {
+  margin-bottom: clamp(16px, 2.4vw, 28px);
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.intro-cta {
+  max-width: 24em;
+  margin: 0 auto clamp(10px, 1.4vw, 16px);
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.intro-highlights {
+  margin: 0 auto clamp(20px, 2.6vw, 32px);
+  color: var(--navy);
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+body[data-lang="ka"] .intro-meta,
+body[data-lang="ka"] .intro-cta,
+body[data-lang="ka"] .intro-highlights {
+  font-family: "Noto Sans Georgian", var(--display);
+}
+
+@media (max-height: 700px) {
+  .intro-brands,
+  .panel.intro .intro-title,
+  .intro-cta {
+    margin-bottom: 8px;
+  }
+
+  .panel.intro .intro-title {
+    font-size: clamp(36px, 7vw, 64px);
+  }
+
+  .intro-meta,
+  .intro-highlights {
+    margin-bottom: 14px;
+  }
+
+  .intro-cta {
+    font-size: clamp(20px, 2.6vw, 28px);
+  }
+}
+
+@media (max-height: 520px) {
+  .intro-brands,
+  .panel.intro .intro-title,
+  .intro-meta,
+  .intro-cta,
+  .intro-highlights {
+    margin-bottom: 6px;
+  }
+
+  .intro-brands,
+  .intro-highlights {
+    font-size: 13px;
+  }
+
+  .panel.intro .intro-title {
+    font-size: 36px;
+  }
+
+  .intro-meta {
+    font-size: 15px;
+  }
+
+  .intro-cta {
+    font-size: 18px;
+  }
+}
+
+/* Success screen */
+.success-brands,
+.panel.success .success-title,
+.success-confirm,
+.success-details,
+.success-signoff {
+  color: var(--ivory);
+  text-shadow: 0 1px 10px rgba(22, 51, 111, 0.62);
+  text-wrap: balance;
+}
+
+.success-brands {
+  margin-bottom: clamp(14px, 2vw, 24px);
+  font-family: var(--display);
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+.success-brands span {
+  white-space: nowrap;
+}
+
+.success-x {
+  color: var(--lime);
+}
+
+.panel.success .success-title {
+  max-width: 18em;
+  margin: 0 auto clamp(14px, 2vw, 24px);
+  font-size: clamp(28px, 4.6vw, 64px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.success-confirm {
+  margin-bottom: clamp(8px, 1.2vw, 12px);
+  font-family: var(--display);
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.success-details {
+  max-width: 34em;
+  margin: 0 auto clamp(20px, 2.8vw, 32px);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.success-signoff {
+  color: var(--lime);
+  font-family: var(--display);
+  font-size: clamp(20px, 2.8vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+body[data-lang="ka"] .success-confirm,
+body[data-lang="ka"] .success-details {
+  font-family: "Noto Sans Georgian", var(--display);
+}
+
+@media (max-height: 700px) {
+  .success-brands,
+  .panel.success .success-title,
+  .success-details {
+    margin-bottom: 12px;
+  }
+
+  .panel.success .success-title {
+    font-size: clamp(24px, 4vw, 44px);
+  }
+
+  .success-confirm {
+    font-size: clamp(17px, 2vw, 22px);
+  }
+
+  .success-details {
+    line-height: 1.45;
+  }
+}
+
+@media (max-height: 520px) {
+  .success-brands,
+  .panel.success .success-title,
+  .success-confirm,
+  .success-details {
+    margin-bottom: 6px;
+  }
+
+  .success-brands,
+  .success-details {
+    font-size: 13px;
+  }
+
+  .panel.success .success-title {
+    font-size: 24px;
+  }
+
+  .success-confirm {
+    font-size: 16px;
+  }
+
+  .success-signoff {
+    font-size: 18px;
   }
 }
